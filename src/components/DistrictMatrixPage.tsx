@@ -214,7 +214,7 @@ const DistrictMatrixPage = () => {
           </div>
 
           {/* University Filter */}
-          <div className="relative z-20">
+          <div>
             <MultiSelectFilter
               label="Filter by University"
               placeholder="All Universities"
@@ -226,7 +226,7 @@ const DistrictMatrixPage = () => {
           </div>
 
           {/* UGC Course of Study Filter */}
-          <div className="relative z-20">
+          <div>
             <MultiSelectFilter
               label="Filter by Course of Study"
               placeholder="All Courses"

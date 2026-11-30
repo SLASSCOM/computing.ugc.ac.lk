@@ -287,7 +287,7 @@ const AnalysisPage = () => {
           </div>
 
           {/* University MultiSelect Filter */}
-          <div className="relative z-30">
+          <div>
             <MultiSelectFilter
               label="University"
               placeholder="All Universities"
@@ -299,7 +299,7 @@ const AnalysisPage = () => {
           </div>
 
           {/* Course of Study MultiSelect Filter */}
-          <div className="relative z-20">
+          <div>
             <MultiSelectFilter
               label="Course of Study (UGC)"
               placeholder="All Courses"
@@ -311,7 +311,7 @@ const AnalysisPage = () => {
           </div>
 
           {/* Stream MultiSelect Filter */}
-          <div className="relative z-10">
+          <div>
             <MultiSelectFilter
               label="Stream"
               placeholder="All Streams"

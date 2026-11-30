@@ -607,7 +607,7 @@ const ProgramsPage = () => {
 
         {/* Search and Filters */}
         <div className="mb-8 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex flex-col md:flex-row gap-4 mb-6 items-center">
+          <div className="flex flex-col md:flex-row gap-4 mb-6 md:items-end">
             <div className="w-full md:w-80 shrink-0">
               <MultiSelectFilter
                 label="Filter by university"
@@ -618,24 +618,32 @@ const ProgramsPage = () => {
                 showLabel
               />
             </div>
-            <div className="relative flex-grow w-full">
-              <Search
-                className="absolute left-3 top-2.5 h-5 w-5 text-slate-400"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                placeholder="Search programs, universities, disciplines..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 py-2 pl-10 pr-4 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ugc-gold text-sm"
-                aria-label="Search programs"
-              />
+            <div className="flex-grow w-full">
+              <label
+                htmlFor="programs-search"
+                className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5"
+              >
+                Search
+              </label>
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"
+                  aria-hidden="true"
+                />
+                <input
+                  id="programs-search"
+                  type="search"
+                  placeholder="Search programs, universities, disciplines..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full rounded-md border border-slate-300 py-2 pl-9 pr-4 text-sm focus:border-ugc-gold focus:outline-none focus:ring-1 focus:ring-ugc-gold"
+                />
+              </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 border-t border-slate-200 pt-4 sm:grid-cols-2 lg:grid-cols-5">
-            <div className="relative z-50">
+            <div>
               <MultiSelectFilter
                 label="Program Type"
                 placeholder="All Types"
@@ -646,7 +654,7 @@ const ProgramsPage = () => {
               />
             </div>
 
-            <div className="relative z-40">
+            <div>
               <MultiSelectFilter
                 label="Discipline"
                 placeholder="All Disciplines"
@@ -657,7 +665,7 @@ const ProgramsPage = () => {
               />
             </div>
 
-            <div className="relative z-30">
+            <div>
               <MultiSelectFilter
                 label="Course of Study"
                 placeholder="All UGC Courses"
@@ -668,7 +676,7 @@ const ProgramsPage = () => {
               />
             </div>
 
-            <div className="relative z-20">
+            <div>
               <MultiSelectFilter
                 label="Stream"
                 placeholder="All Streams"
@@ -679,7 +687,7 @@ const ProgramsPage = () => {
               />
             </div>
 
-            <div className="relative z-10">
+            <div>
               <MultiSelectFilter
                 label="SLQF Level"
                 placeholder="All SLQF Levels"

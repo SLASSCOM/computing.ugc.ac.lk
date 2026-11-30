@@ -48,7 +48,7 @@ const MultiSelectFilter: React.FC<MultiSelectFilterProps> = ({
         : `${selected.length} selected`;
 
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className={`relative ${open ? 'z-30' : ''}`}>
       {showLabel && (
         <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
           {label}
@@ -72,7 +72,7 @@ const MultiSelectFilter: React.FC<MultiSelectFilterProps> = ({
       </button>
 
       {open && (
-        <div className="absolute z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+        <div className="absolute z-30 mt-1 max-h-60 w-full overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
           {selected.length > 0 && (
             <button
               type="button"
