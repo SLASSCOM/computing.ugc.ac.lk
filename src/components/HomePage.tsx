@@ -41,6 +41,8 @@ const HomePage = () => {
 
   const [showAllInstitutes, setShowAllInstitutes] = useState(false);
   const [showAllOtherGov, setShowAllOtherGov] = useState(false);
+  const showOtherGovUniversities =
+    import.meta.env.VITE_SHOW_OTHER_GOV_UNIVERSITIES !== 'false';
 
   const handleUniversityClick = (universityName: string) => {
     navigate(`/programs?university=${encodeURIComponent(universityName)}`);
@@ -62,6 +64,14 @@ const HomePage = () => {
   const otherGovUniversities = universities.filter(
     (u) => u.established_under !== 'University Grants Commission'
   );
+
+  const visibleUniversities = showOtherGovUniversities
+    ? universities
+    : universities.filter((u) => u.established_under === 'University Grants Commission');
+  const visibleUniversityNames = new Set(visibleUniversities.map((u) => u.university_hei));
+  const visiblePrograms = showOtherGovUniversities
+    ? programs
+    : programs.filter((p) => visibleUniversityNames.has(p.university_hei));
 
   const sortUniversities = (list: UniversityData[]) => {
     return [...list].sort((a, b) => {
@@ -98,7 +108,7 @@ const HomePage = () => {
             >
               Explore All Programs
             </button>
-            <StatsStrip universities={universities} programs={programs} />
+            <StatsStrip universities={visibleUniversities} programs={visiblePrograms} />
           </div>
         </div>
       </section>
@@ -214,8 +224,82 @@ const HomePage = () => {
             </div>
           )}
 
+          {/* External Degrees & Ext. Courses */}
+          <div className="mb-14">
+            <div className="mb-6 border-b border-slate-100 pb-3">
+              <div className="flex items-center gap-3 mb-1">
+                <div className="h-6 w-1 rounded-full bg-ugc-gold" />
+                <h3 className="font-display text-xl font-bold text-ugc-navy">
+                  External Degrees
+                </h3>
+              </div>
+            </div>
+
+            <div className="pl-4">
+              <ul className="space-y-4 max-w-4xl">
+                <li className="relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-ugc-gold">
+                  <a
+                    href="https://www.ugc.ac.lk/index.php?option=com_content&view=article&id=1200&Itemid=131&lang=en"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-700 hover:text-ugc-navyLight hover:underline font-medium leading-relaxed transition-colors duration-150 inline-block"
+                  >
+                    Approved External Degrees
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
           {/* Other Government Universities */}
-          {otherGovUniversities.length > 0 && (
+          {showOtherGovUniversities ? (
+            otherGovUniversities.length > 0 && (
+              <div className="mb-14">
+                <div className="mb-6 border-b border-slate-100 pb-3">
+                  <div className="flex items-center gap-3 mb-1">
+                    <div className="h-6 w-1 rounded-full bg-ugc-gold" />
+                    <h3 className="font-display text-xl font-bold text-ugc-navy">
+                      Other Government Universities
+                    </h3>
+                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
+                      {otherGovUniversities.length}
+                    </span>
+                  </div>
+                  <p className="pl-4 text-sm text-slate-500">
+                    Other Government Universities/Institutes which are established by Acts of Parliament of Sri Lanka
+                  </p>
+                </div>
+                <div className="grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {(showAllOtherGov ? sortedOtherGovUniversities : sortedOtherGovUniversities.slice(0, 3)).map((university, index) => (
+                    <UniversityCard
+                      key={index}
+                      university={university}
+                      programs={programs}
+                      onClick={() => handleUniversityClick(university.university_hei)}
+                    />
+                  ))}
+                  {sortedOtherGovUniversities.length > 3 && (
+                    <button
+                      onClick={() => setShowAllOtherGov(!showAllOtherGov)}
+                      className="flex h-full min-h-[320px] w-full flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-6 text-center shadow-sm transition-all duration-300 hover:border-ugc-gold hover:bg-ugc-cream/20 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ugc-gold"
+                    >
+                      <div className={`mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-ugc-navy/5 text-ugc-navy transition-transform duration-300 ${showAllOtherGov ? 'rotate-180' : ''}`}>
+                        <ChevronRight className="h-6 w-6" />
+                      </div>
+                      <span className="font-display text-base font-bold text-ugc-navy">
+                        {showAllOtherGov ? 'Show Less' : 'Show More Universities'}
+                      </span>
+                      {!showAllOtherGov && (
+                        <p className="mt-1 text-xs text-slate-500">
+                          View all {sortedOtherGovUniversities.length} Universities
+                        </p>
+                      )}
+                    </button>
+                  )}
+                </div>
+              </div>
+            )
+          ) : (
             <div className="mb-14">
               <div className="mb-6 border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-3 mb-1">
@@ -223,41 +307,22 @@ const HomePage = () => {
                   <h3 className="font-display text-xl font-bold text-ugc-navy">
                     Other Government Universities
                   </h3>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
-                    {otherGovUniversities.length}
-                  </span>
                 </div>
-                <p className="pl-4 text-sm text-slate-500">
-                  Other Government Universities/Institutes which are established by Acts of Parliament of Sri Lanka
-                </p>
               </div>
-              <div className="grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {(showAllOtherGov ? sortedOtherGovUniversities : sortedOtherGovUniversities.slice(0, 3)).map((university, index) => (
-                  <UniversityCard
-                    key={index}
-                    university={university}
-                    programs={programs}
-                    onClick={() => handleUniversityClick(university.university_hei)}
-                  />
-                ))}
-                {sortedOtherGovUniversities.length > 3 && (
-                  <button
-                    onClick={() => setShowAllOtherGov(!showAllOtherGov)}
-                    className="flex h-full min-h-[320px] w-full flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-6 text-center shadow-sm transition-all duration-300 hover:border-ugc-gold hover:bg-ugc-cream/20 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ugc-gold"
-                  >
-                    <div className={`mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-ugc-navy/5 text-ugc-navy transition-transform duration-300 ${showAllOtherGov ? 'rotate-180' : ''}`}>
-                      <ChevronRight className="h-6 w-6" />
-                    </div>
-                    <span className="font-display text-base font-bold text-ugc-navy">
-                      {showAllOtherGov ? 'Show Less' : 'Show More Universities'}
-                    </span>
-                    {!showAllOtherGov && (
-                      <p className="mt-1 text-xs text-slate-500">
-                        View all {sortedOtherGovUniversities.length} Universities
-                      </p>
-                    )}
-                  </button>
-                )}
+
+              <div className="pl-4">
+                <ul className="space-y-4 max-w-4xl">
+                  <li className="relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-ugc-gold">
+                    <a
+                      href="https://www.ugc.ac.lk/index.php?option=com_content&view=article&id=114&Itemid=46&lang=en"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-700 hover:text-ugc-navyLight hover:underline font-medium leading-relaxed transition-colors duration-150 inline-block"
+                    >
+                      Other Government Universities/Institutes which are established by Acts of Parliament of Sri Lanka
+                    </a>
+                  </li>
+                </ul>
               </div>
             </div>
           )}
@@ -296,33 +361,6 @@ const HomePage = () => {
                     className="text-slate-700 hover:text-ugc-navyLight hover:underline font-medium leading-relaxed transition-colors duration-150 inline-block"
                   >
                     Degree awarding status granted by the Ministry of Education (Specified authority being the Secretary, Ministry of Education) with the Gazzette Notification 1746/11 dated 22.02.2012
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* External Degrees & Ext. Courses */}
-          <div className="mb-14">
-            <div className="mb-6 border-b border-slate-100 pb-3">
-              <div className="flex items-center gap-3 mb-1">
-                <div className="h-6 w-1 rounded-full bg-ugc-gold" />
-                <h3 className="font-display text-xl font-bold text-ugc-navy">
-                  External Degrees
-                </h3>
-              </div>
-            </div>
-
-            <div className="pl-4">
-              <ul className="space-y-4 max-w-4xl">
-                <li className="relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-ugc-gold">
-                  <a
-                    href="https://www.ugc.ac.lk/index.php?option=com_content&view=article&id=1200&Itemid=131&lang=en"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-slate-700 hover:text-ugc-navyLight hover:underline font-medium leading-relaxed transition-colors duration-150 inline-block"
-                  >
-                    Approved External Degrees
                   </a>
                 </li>
               </ul>

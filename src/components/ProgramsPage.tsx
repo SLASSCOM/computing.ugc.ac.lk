@@ -124,12 +124,26 @@ const ProgramsPage = () => {
           fetch(`${import.meta.env.BASE_URL}data/keys.json`),
         ]);
 
-        const universitiesData = await universitiesResponse.json();
-        const programsData = await programsResponse.json();
+        const universitiesData: UniversityData[] = await universitiesResponse.json();
+        const programsData: ProgramData[] = await programsResponse.json();
         const keysData = await keysResponse.json();
 
-        setUniversities(universitiesData);
-        setPrograms(programsData);
+        const showOtherGovUniversities =
+          import.meta.env.VITE_SHOW_OTHER_GOV_UNIVERSITIES !== 'false';
+        const visibleUniversities = showOtherGovUniversities
+          ? universitiesData
+          : universitiesData.filter(
+              (u) => u.established_under === 'University Grants Commission'
+            );
+        const visibleUniversityNames = new Set(
+          visibleUniversities.map((u) => u.university_hei)
+        );
+        const visiblePrograms = showOtherGovUniversities
+          ? programsData
+          : programsData.filter((p) => visibleUniversityNames.has(p.university_hei));
+
+        setUniversities(visibleUniversities);
+        setPrograms(visiblePrograms);
         setCoursesOfStudy(keysData.courses_of_study || []);
         setStreamsList(keysData.streams || []);
         setSlqfLevels(keysData.slqf || []);
